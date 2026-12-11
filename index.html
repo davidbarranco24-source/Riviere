@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07101d" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="manifest.json" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icon.svg" />
+    <title>HoloSpace</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="phone-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">HOLOSPACE / PERSONAL CONSOLE</p>
+          <h1 id="greeting">Good evening, David</h1>
+        </div>
+        <button class="avatar" aria-label="Open profile">DB</button>
+      </header>
+
+      <section class="hero-card" aria-labelledby="projection-title">
+        <div class="hero-copy">
+          <span class="status-pill"><span class="status-dot"></span> Projector online</span>
+          <p class="eyebrow">ACTIVE PROJECTION</p>
+          <h2 id="projection-title">Aurora<br /><em>Companion</em></h2>
+          <p class="muted">Your holographic assistant is ready to help you explore, create, and connect.</p>
+        </div>
+        <div class="orb-wrap" aria-label="Animated holographic orb">
+          <div class="orb">
+            <div class="orb-grid"></div>
+            <div class="orb-core"></div>
+          </div>
+          <span class="orbit orbit-one"></span>
+          <span class="orbit orbit-two"></span>
+        </div>
+        <div class="hero-footer">
+          <span><strong>82%</strong> clarity</span>
+          <span><strong>4.2h</strong> remaining</span>
+          <button class="icon-button" aria-label="Open projection controls">↗</button>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div>
+          <p class="eyebrow">QUICK ACTIONS</p>
+          <h2>Bring ideas to life</h2>
+        </div>
+        <button class="text-button">Customize <span>→</span></button>
+      </section>
+
+      <section class="action-grid" aria-label="Quick actions">
+        <button class="action-card featured" data-action="create">
+          <span class="action-icon">✦</span>
+          <span><strong>Start a scene</strong><small>Build a new world</small></span>
+          <span class="arrow">↗</span>
+        </button>
+        <button class="action-card" data-action="scan">
+          <span class="action-icon">◉</span>
+          <span><strong>Scan space</strong><small>Map your surroundings</small></span>
+          <span class="arrow">↗</span>
+        </button>
+        <button class="action-card">
+          <span class="action-icon">⌁</span>
+          <span><strong>Cast a memory</strong><small>Relive a moment</small></span>
+          <span class="arrow">↗</span>
+        </button>
+        <button class="action-card">
+          <span class="action-icon">♧</span>
+          <span><strong>Invite nearby</strong><small>Share your projection</small></span>
+          <span class="arrow">↗</span>
+        </button>
+      </section>
+
+      <section class="recent-section">
+        <div class="section-heading compact">
+          <div>
+            <p class="eyebrow">RECENT PROJECTIONS</p>
+            <h2>Continue exploring</h2>
+          </div>
+          <button class="text-button">See all <span>→</span></button>
+        </div>
+        <div class="projection-list" id="projection-list">
+          <button class="projection-row">
+            <span class="thumbnail city"><i></i></span>
+            <span class="projection-info"><strong>Neon city walk</strong><small>Today · 12 min</small></span>
+            <span class="row-arrow">→</span>
+          </button>
+          <button class="projection-row">
+            <span class="thumbnail ocean"><i></i></span>
+            <span class="projection-info"><strong>Deep ocean</strong><small>Yesterday · 28 min</small></span>
+            <span class="row-arrow">→</span>
+          </button>
+        </div>
+      </section>
+
+      <div class="create-modal" aria-hidden="true">
+        <form class="create-panel">
+          <div class="camera-header">
+            <div>
+              <p class="eyebrow">HOLOSPACE / PROJECTION STUDIO</p>
+              <h2>Create a projection</h2>
+            </div>
+            <button type="button" class="close-create" aria-label="Close projection studio">×</button>
+          </div>
+          <label class="field-label" for="projection-name">Projection name</label>
+          <input id="projection-name" class="field-input" name="name" maxlength="32" placeholder="e.g. Moonlit garden" required />
+          <label class="field-label" for="projection-type">Scene type</label>
+          <select id="projection-type" class="field-input" name="type">
+            <option value="city">Neon city</option>
+            <option value="ocean">Deep ocean</option>
+            <option value="space">Deep space</option>
+            <option value="forest">Bioluminescent forest</option>
+          </select>
+          <button class="save-projection" type="submit">Save projection <span>→</span></button>
+        </form>
+      </div>
+
+      <div class="profile-modal" aria-hidden="true">
+        <form class="profile-panel">
+          <div class="camera-header">
+            <div>
+              <p class="eyebrow">HOLOSPACE / PERSONAL PROFILE</p>
+              <h2>Your profile</h2>
+            </div>
+            <button type="button" class="close-profile" aria-label="Close profile">×</button>
+          </div>
+          <p class="profile-note">Your profile is saved only on this device.</p>
+          <label class="field-label" for="profile-name">Display name</label>
+          <input id="profile-name" class="field-input" name="name" maxlength="32" autocomplete="nickname" required />
+          <button class="save-projection" type="submit">Save profile <span>→</span></button>
+        </form>
+      </div>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active"><span>⌂</span><small>Home</small></button>
+        <button class="nav-item"><span>✧</span><small>Discover</small></button>
+        <button class="add-button" aria-label="Create projection">+</button>
+        <button class="nav-item"><span>◌</span><small>Devices</small></button>
+        <button class="nav-item open-profile"><span>◎</span><small>Profile</small></button>
+      </nav>
+    </main>
+    <div class="camera-modal" aria-hidden="true">
+      <div class="camera-panel">
+        <div class="camera-header">
+          <div>
+            <p class="eyebrow">HOLOSPACE / AR SCANNER</p>
+            <h2>Scan your space</h2>
+          </div>
+          <button class="close-camera" aria-label="Close camera">×</button>
+        </div>
+        <div class="camera-view">
+          <video class="camera-feed" autoplay playsinline></video>
+          <div class="camera-placeholder">
+            <span class="placeholder-icon">◉</span>
+            <strong>Camera preview</strong>
+            <small>Allow camera access to map your surroundings</small>
+          </div>
+          <div class="scan-grid"></div>
+          <div class="scan-corners"></div>
+          <div class="scan-line"></div>
+          <span class="camera-label top-left">SURFACE MAPPING</span>
+          <span class="camera-label top-right">LIVE</span>
+          <span class="camera-label bottom-left">0.0 M</span>
+        </div>
+        <div class="camera-footer">
+          <span><span class="status-dot"></span> Ready to scan</span>
+          <button class="scan-button">Start scan</button>
+        </div>
+      </div>
+    </div>
+    <script src="app.js"></script>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js"));
+      }
+    </script>
+  </body>
+</html>
